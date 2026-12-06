@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>健康守门人 · 一个家庭的二十四小时</title>
+<style>
+:root{
+  --cream:#FBF5EC; --paper:#FFFCF6; --ink:#2B2621; --muted:#8B8177;
+  --line:#EADFCC; --sage:#6FA37F; --sage-d:#4C7C5C; --sage-l:#EAF2EC;
+  --clay:#C15F45; --clay-l:#FAEDE8; --gold:#D89B42; --gold-l:#FBF1DE;
+  --wood:#E7C9A3; --shadow:0 1px 2px rgba(60,45,30,.05),0 8px 24px rgba(60,45,30,.06);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream);
+  background-image:
+    radial-gradient(900px 500px at 12% -8%, #FDF3E4 0%, rgba(253,243,228,0) 60%),
+    radial-gradient(800px 460px at 92% 4%, #EEF5EF 0%, rgba(238,245,239,0) 62%);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:15px; line-height:1.7; letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+/* ============ 顶栏 ============ */
+.hdr{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(251,245,236,.86);
+  border-bottom:1px solid rgba(234,223,204,.8);
+}
+.hdr-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.logo{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#7FAF8C,#4C7C5C);color:#fff;
+  font-size:16px;font-weight:600;letter-spacing:0;
+  box-shadow:0 4px 12px rgba(76,124,92,.28);
+}
+.bt{font-size:15px;font-weight:650;letter-spacing:.02em;line-height:1.2}
+.bs{font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.4}
+.hud{margin-left:auto;display:flex;align-items:center;gap:14px}
+.hudbar{display:flex;align-items:center;gap:8px}
+.hudbar .hl{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.track{width:104px;height:6px;border-radius:99px;background:#EADFCC;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8DBE9A,#4C7C5C);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.hv{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;min-width:22px}
+.dots{display:flex;gap:5px}
+.dots i{width:6px;height:6px;border-radius:99px;background:#DCCEB6;display:block}
+.dots i.on{background:var(--sage);width:16px}
+.ghost{
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  font-size:12px;padding:7px 12px;border-radius:99px;cursor:pointer;
+  font-family:inherit;letter-spacing:.03em;transition:.18s;
+}
+.ghost:hover{border-color:var(--sage);color:var(--sage-d)}
+
+/* ============ 通用 ============ */
+.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:.01em}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{
+  border:none;border-radius:12px;padding:13px 22px;font-family:inherit;font-size:14px;
+  font-weight:600;letter-spacing:.04em;cursor:pointer;transition:.18s;
+  background:linear-gradient(160deg,#6FA37F,#4C7C5C);color:#fff;
+  box-shadow:0 6px 18px rgba(76,124,92,.22);
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(76,124,92,.28)}
+.btn:active{transform:translateY(0)}
+.btn.alt{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.alt:hover{border-color:var(--sage);color:var(--sage-d)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.tag{font-size:10.5px;padding:2px 8px;border-radius:99px;letter-spacing:.05em;white-space:nowrap}
+.tag.risk{background:var(--clay-l);color:var(--clay)}
+.tag.ok{background:var(--sage-l);color:var(--sage-d)}
+.tag.gold{background:var(--gold-l);color:#96682A}
+
+/* ============ 封面 ============ */
+.title{padding:64px 0 8px;max-width:720px}
+.title h1{font-size:clamp(38px,6.4vw,60px);line-height:1.08;letter-spacing:-.02em}
+.title h1 em{font-style:normal;color:var(--sage-d)}
+.title .lead{margin-top:22px;font-size:16px;color:#5A5249;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;background:rgba(255,252,246,.9);
+  border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:12px;color:#5A5249;
+}
+.chip b{font-weight:650;color:var(--ink)}
+.title-foot{margin-top:34px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);max-width:640px}
+
+/* ============ 关卡头 ============ */
+.lv-head{display:flex;align-items:flex-end;gap:14px;margin:34px 0 18px;flex-wrap:wrap}
+.lv-no{
+  font-size:12px;letter-spacing:.16em;color:var(--sage-d);background:var(--sage-l);
+  padding:5px 11px;border-radius:8px;font-weight:600;
+}
+.lv-head h2{font-size:24px;letter-spacing:-.01em}
+.lv-sub{font-size:12.5px;color:var(--muted);margin-left:auto}
+
+/* ============ 第一关 ============ */
+.l1{display:grid;grid-template-columns:1.55fr .85fr;gap:18px;align-items:start}
+@media(max-width:820px){.l1{grid-template-columns:1fr}}
+.counter{
+  border-radius:20px;padding:18px 18px 22px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(180deg,#F2DCC0 0%,#E7C9A3 42%,#DEBC90 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 28px rgba(120,85,45,.16);
+}
+.counter::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(92deg,rgba(140,95,50,.055) 0 2px,rgba(255,255,255,0) 2px 13px);
+}
+.cbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;position:relative;z-index:1}
+.cbar .clock{font-size:13px;font-weight:650;letter-spacing:.1em;color:#6B4A2A}
+.cbar .ct{font-size:11.5px;color:#8A6A46;letter-spacing:.04em}
+.cbar .left{margin-left:auto;font-size:11.5px;color:#6B4A2A;background:rgba(255,255,255,.5);padding:3px 10px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;position:relative;z-index:1}
+.item{
+  background:rgba(255,253,248,.94);border:1.5px solid rgba(140,100,60,.12);
+  border-radius:14px;padding:10px 6px 8px;text-align:center;cursor:pointer;
+  transition:.16s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 2px 5px rgba(110,75,35,.08);
+}
+.item:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(110,75,35,.16)}
+.item.sel{border-color:var(--sage);box-shadow:0 0 0 3px rgba(111,163,127,.25),0 8px 18px rgba(76,124,92,.2);transform:translateY(-3px)}
+.item .emo{font-size:29px;line-height:1.15;display:block;filter:saturate(.95)}
+.item .nm{font-size:11px;color:#4A423A;margin-top:4px;display:block;line-height:1.35}
+.item.gone{opacity:0;transform:scale(.8) translateY(8px);pointer-events:none}
+
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:84px}
+@media(max-width:820px){.side{position:static}}
+.panel{padding:16px;border-radius:16px}
+.panel .lab{font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:8px}
+.selname{font-size:16px;font-weight:650;line-height:1.4;min-height:24px}
+.selname.empty{color:#BFB5A6;font-weight:400;font-size:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.act{
+  border-radius:11px;padding:11px 8px;font-family:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;border:1px solid var(--line);background:#fff;transition:.16s;letter-spacing:.03em;
+}
+.act.k{color:var(--sage-d);border-color:#CFE2D4}
+.act.k:hover{background:var(--sage-l)}
+.act.d{color:var(--clay);border-color:#F0D5CC}
+.act.d:hover{background:var(--clay-l)}
+.act:disabled{opacity:.35;cursor:not-allowed}
+
+.fb{margin-top:12px;border-radius:14px;padding:14px;font-size:13px;line-height:1.65;display:none}
+.fb.show{display:block;animation:pop .34s cubic-bezier(.2,.9,.3,1)}
+.fb.good{background:var(--sage-l);border:1px solid #CFE2D4}
+.fb.bad{background:var(--clay-l);border:1px solid #F0D5CC}
+.fb .vt{font-weight:650;margin-bottom:4px;font-size:13.5px}
+.fb .src{font-size:10.5px;color:var(--muted);margin-top:7px;letter-spacing:.02em}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.cards{max-height:280px;overflow:auto;padding:4px 2px 2px}
+.kc{font-size:12px;line-height:1.6;padding:9px 0;border-bottom:1px dashed var(--line);color:#5A5249}
+.kc:last-child{border-bottom:none}
+.kc b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px;font-weight:650}
+.kc .src{color:#A99E8E;font-size:10.5px}
+
+/* ============ 第二关 ============ */
+.stage{padding:22px;border-radius:18px}
+.qtext{font-size:17px;font-weight:600;line-height:1.65;margin:6px 0 18px;letter-spacing:-.005em}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer;
+  transition:.16s;line-height:1.6;display:flex;gap:11px;align-items:flex-start;
+}
+.opt:hover{border-color:var(--sage);background:#FCFEFC}
+.opt .idx{
+  flex:0 0 20px;height:20px;border-radius:6px;background:#F3EADA;color:#8A7E6C;
+  font-size:11px;display:grid;place-items:center;font-weight:650;margin-top:1px;
+}
+.opt.right{border-color:var(--sage);background:var(--sage-l)}
+.opt.right .idx{background:var(--sage);color:#fff}
+.opt.wrong{border-color:var(--clay);background:var(--clay-l)}
+.opt.wrong .idx{background:var(--clay);color:#fff}
+.opt:disabled{cursor:default}
+
+/* 节拍 */
+.rh{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 4px}
+.rh-ring{position:relative;width:190px;height:190px;display:grid;place-items:center}
+.rh-ring .base{
+  position:absolute;inset:38px;border-radius:50%;border:1.5px dashed #CFE2D4;
+}
+.rh-ring .pulse{
+  position:absolute;width:110px;height:110px;border-radius:50%;
+  border:3px solid var(--sage);transition:border-color .1s;
+}
+.rh-ring .core{
+  width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,#8DBE9A,#4C7C5C);
+  color:#fff;display:grid;place-items:center;font-size:12px;font-weight:650;letter-spacing:.1em;
+  box-shadow:0 8px 20px rgba(76,124,92,.3);
+}
+.rh-meta{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:14px}
+.rh-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.rh-btn{
+  margin-top:16px;width:190px;padding:15px;border-radius:14px;border:none;cursor:pointer;
+  background:linear-gradient(160deg,#6FA37F,#4C7C5C);color:#fff;font-family:inherit;
+  font-size:14px;font-weight:650;letter-spacing:.12em;box-shadow:0 8px 20px rgba(76,124,92,.26);
+}
+.rh-btn:active{transform:scale(.985)}
+.rh-hint{font-size:11.5px;color:var(--muted);margin-top:10px;letter-spacing:.03em}
+
+/* ============ 第三关 ============ */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.sitem{
+  border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 8px;
+  text-align:center;cursor:pointer;transition:.16s;position:relative;
+}
+.sitem:hover{border-color:#C9B79A}
+.sitem .emo{font-size:26px;display:block;line-height:1.2}
+.sitem .nm{font-size:11.5px;display:block;margin-top:5px;line-height:1.35;color:#4A423A}
+.sitem.sel{border-color:var(--clay);background:var(--clay-l);box-shadow:0 0 0 3px rgba(193,95,69,.12)}
+.sitem.hit{border-color:var(--sage);background:var(--sage-l)}
+.sitem.miss{border-color:var(--clay);background:var(--clay-l)}
+.sitem .mark{position:absolute;top:6px;right:7px;font-size:11px}
+
+/* ============ 第四关 ============ */
+.phone{max-width:430px;margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#F6F3EE;box-shadow:0 16px 40px rgba(60,45,30,.12)}
+.ph-bar{padding:11px 16px;background:#EBE6DD;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.ph-bar .av{width:24px;height:24px;border-radius:8px;background:#C9BBA4;display:grid;place-items:center;font-size:12px}
+.ph-body{padding:14px;min-height:220px;display:flex;flex-direction:column;gap:12px;background:#F6F3EE}
+.msg{max-width:88%;background:#fff;border-radius:14px 14px 14px 4px;padding:11px 13px;font-size:13px;line-height:1.65;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.msg .who{font-size:10.5px;color:var(--muted);margin-bottom:3px}
+.msg.me{margin-left:auto;background:#D9EBDD;border-radius:14px 14px 4px 14px}
+.msg.rumor{background:#FFFBF2;border:1px dashed #EBD5A8}
+.forward{margin-top:7px;padding-top:7px;border-top:1px solid #F1EADC;font-size:11px;color:#A89673}
+.chat-acts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.chat-acts .opt{font-size:13px;padding:12px 14px}
+.verify{
+  border:none;background:transparent;color:var(--sage-d);font-family:inherit;font-size:12px;
+  cursor:pointer;padding:6px 0;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;
+}
+.vbox{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--sage-l);border:1px solid #CFE2D4;font-size:12.5px;line-height:1.65}
+
+/* ============ 第五关 & 报告 ============ */
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 4px}
+.meter{padding:14px;border-radius:13px;background:#fff;border:1px solid var(--line)}
+.meter .k{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.meter .v{font-size:23px;font-weight:650;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.meter .v small{font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
+.mbar{height:5px;border-radius:99px;background:#F0E8DA;overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:99px}
+.warn{color:var(--clay);font-size:11px;margin-top:5px}
+
+.score-hero{display:flex;align-items:center;gap:26px;padding:26px;flex-wrap:wrap}
+.big-score{font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.big-score small{font-size:14px;color:var(--muted);font-weight:400;margin-left:4px}
+.rank{font-size:13px;padding:5px 13px;border-radius:99px;background:var(--sage-l);color:var(--sage-d);font-weight:650;display:inline-block}
+.dims{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.dim{display:flex;align-items:center;gap:12px}
+.dim .dn{font-size:12.5px;width:76px;flex:0 0 76px;color:#5A5249}
+.dim .dbar{flex:1;height:7px;border-radius:99px;background:#F0E8DA;overflow:hidden}
+.dim .dbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8DBE9A,#4C7C5C)}
+.dim .dv{font-size:12px;width:34px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.sugg{font-size:13px;line-height:1.75;color:#5A5249}
+.sugg li{margin-bottom:6px}
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8}
+
+/* ============ 档案弹窗 ============ */
+.mask{position:fixed;inset:0;background:rgba(43,38,33,.42);z-index:80;display:none;padding:24px;overflow:auto}
+.mask.on{display:block}
+.modal{max-width:760px;margin:24px auto;background:var(--paper);border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.24)}
+.modal h3{font-size:19px;margin-bottom:4px}
+.modal .mh{font-size:12px;color:var(--muted);margin-bottom:18px;letter-spacing:.04em}
+.msec{margin-top:18px}
+.msec h4{font-size:12px;letter-spacing:.14em;color:var(--sage-d);margin:0 0 7px}
+.msec p,.msec li{font-size:12.5px;line-height:1.75;color:#5A5249;margin:0 0 4px}
+.msec ul{padding-left:17px;margin:0}
+.logline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#6B6257;background:#F7F1E6;border-radius:8px;padding:9px 11px;margin-bottom:6px;line-height:1.7;word-break:break-all}
+.close-x{float:right;border:none;background:#F3EADA;width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;color:#7A6E5C}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   健康守门人 · 单文件演示版
+   架构：规则内核（知识卡 + 判定） / 表现层（渲染） / 档案（留痕）
+   ========================================================= */
+
+var L1 = [
+  {id:'muer',n:'泡发一夜的木耳',e:'🍄',v:'d',tag:'高风险',
+   t:'泡发超过8小时的木耳，尤其放在室温下，容易滋生椰毒假单胞菌并产生米酵菌酸。这种毒素耐高温，煮沸也去不掉，目前没有特效解毒药。',s:'多地市场监管部门风险提示'},
+  {id:'rou',n:'室温放一夜的剩肉',e:'🍲',v:'d',tag:'高风险',
+   t:'熟食在室温下放置超过2小时，细菌就可能大量繁殖。剩菜要及时冷藏，吃前彻底加热。',s:'《中国居民膳食指南（2022）》'},
+  {id:'guan',n:'鼓包的午餐肉罐头',e:'🥫',v:'d',tag:'高风险',
+   t:'罐头两端鼓起、开盖有异味，说明内部已经产气，可能是肉毒梭菌繁殖，一律不能吃。',s:'GB 29921-2021'},
+  {id:'nai',n:'过期三天的牛奶',e:'🥛',v:'d',tag:'效期',
+   t:'巴氏奶过期后即使没变味，菌落也可能超标。看生产日期和保质期，是最便宜的一道防线。',s:'《预包装食品标签通则》'},
+  {id:'huanggua',n:'凉拌黄瓜（与生肉共用砧板）',e:'🥒',v:'d',tag:'交叉污染',
+   t:'生肉上的沙门氏菌、弯曲菌会通过刀和砧板污染即食凉菜。凉菜必须用单独的板和刀。',s:'WHO 食品安全五要点'},
+  {id:'jirou',n:'生鸡胸肉',e:'🍗',v:'k',tag:'要煮熟',
+   t:'生肉本身没问题，关键是：单独用一块砧板，中心温度做到70℃以上，摸过之后洗手。',s:'WHO 食品安全五要点'},
+  {id:'bocai',n:'菠菜',e:'🥬',v:'k',tag:'相克谣言',
+   t:'菠菜焯水30秒可以去掉大部分草酸，之后和豆腐一起吃完全没问题。',s:'《中国居民膳食指南（2022）》'},
+  {id:'doufu',n:'嫩豆腐',e:'🍥',v:'k',tag:'相克谣言',
+   t:'“菠菜豆腐得结石”是谣言。正常饮食里的草酸钙主要在肠道排出，真正要防的是喝水太少。',s:'中国营养学会科普'},
+  {id:'doujiang',n:'豆浆',e:'🥤',v:'k',tag:'相克谣言',
+   t:'“豆浆冲鸡蛋不消化”不成立。要注意的是豆浆必须彻底煮沸，生豆浆中的胰蛋白酶抑制剂会让人恶心腹泻。',s:'《中国居民膳食指南（2022）》'},
+  {id:'jidan',n:'鸡蛋',e:'🥚',v:'k',tag:'相克谣言',
+   t:'鸡蛋和豆浆同吃没有问题，两者氨基酸还能互补。一天一个鸡蛋对绝大多数人是安全的。',s:'《中国居民膳食指南（2022）》'},
+  {id:'xia',n:'基围虾',e:'🍤',v:'k',tag:'相克谣言',
+   t:'“虾加维C等于砒霜”要吃下几十公斤虾才可能达到有害剂量，正常吃完全不用担心。',s:'中国营养学会科普'},
+  {id:'chengzi',n:'橙子',e:'🍊',v:'k',tag:'相克谣言',
+   t:'橙子提供维生素C和膳食纤维，和虾同吃无害。真正的风险是果汁喝太多带来的糖。',s:'《中国居民膳食指南（2022）》'},
+  {id:'mianbao',n:'全麦面包',e:'🍞',v:'k',tag:'谷薯',
+   t:'早餐有全谷物，比白粥白馒头更耐饿，血糖上升也更平缓。',s:'《中国居民膳食指南（2022）》'},
+  {id:'suanai',n:'无糖酸奶',e:'🍶',v:'k',tag:'奶类',
+   t:'奶类每天300毫升左右。选配料表只有生牛乳和菌种的无糖酸奶。',s:'《中国居民膳食指南（2022）》'}
+];
+
+var L2 = [
+  {q:'客厅里，家人突然倒地。你的第一个动作是——',
+   o:['用力掐人中，把人掐醒','拍打双肩大声呼喊，同时看胸廓有没有起伏，5～10秒','先扶起来坐好，喂点温水','先去拿家里的速效救心丸'],
+   a:1,w:'判断意识和呼吸只要5～10秒。掐人中不能救命；扶起来喂水反而可能造成误吸。'},
+  {q:'呼喊没有反应，胸廓也没有起伏。接下来——',
+   o:['先量个血压再说','让旁边的人立刻拨打120，并去取最近的AED','自己开车送去医院','先做几个深呼吸冷静一下'],
+   a:1,w:'心脏骤停是跟时间赛跑。一个人按压、一个人打120、一个人找AED，三件事同时开始。'},
+  {q:'电话接通了。你怎么说？',
+   o:['“快来人啊，出事了！”','“××路××小区3号楼2单元501，一位60岁男性突然倒地、没有呼吸，我正在做胸外按压，门口已留人接应”','“我也不知道怎么回事，你们快点”','“先别挂，等我看看”'],
+   a:1,w:'地址、患者状态、已经做了什么、有没有人接应——四句话说清，救护车能省下好几分钟。'},
+  {q:'手放在哪里？',
+   o:['左边胸口，心脏正上方','两乳头连线中点、胸骨下半段','肚脐上方','脖子侧面'],
+   a:1,w:'掌根压在胸骨下半段，双臂伸直垂直向下，用上半身的重量压，不是靠手臂力气。'},
+  {q:'按压要多深、多快？',
+   o:['2厘米左右，越快越好','5～6厘米，每分钟100～120次','8厘米，越重越有效','按到有反应就停'],
+   a:1,w:'成人5～6厘米、100～120次/分，每次压完让胸廓完全回弹，中断不超过10秒。'},
+  {q:'同事把AED拿来了。你先做什么？',
+   o:['先贴电极片，再开机','开机，按语音提示贴片，喊所有人不要接触患者，再按提示放电','先给患者喂药','等救护车来了再用'],
+   a:1,w:'AED会自己判断要不要放电，你只要听它的语音。放电前一定确认没人接触患者。'},
+  {rhythm:true},
+  {q:'患者恢复呼吸了，救护车还在路上。',
+   o:['赶紧扶起来坐着，喝点水','摆成侧卧位（恢复体位），持续观察呼吸、保暖，等救护车','让他自己走两步看看','给他含一片降压药'],
+   a:1,w:'有呼吸但仍无意识，侧卧能防止呕吐物误吸。不要喂水喂药，持续盯着呼吸直到医护接手。'}
+];
+
+var L3A = [
+  {n:'腌黄瓜',e:'🥒',bad:1,r:'一小碟腌黄瓜的钠就可能超过全天建议量的一半。高血压患者每天食盐控制在5克以内。'},
+  {n:'咸鸭蛋',e:'🥚',bad:1,r:'一个咸鸭蛋含盐约3～4克，属于典型的高钠食物。'},
+  {n:'冰糖雪梨饮料',e:'🧃',bad:1,r:'一瓶含糖饮料约含40～50克糖，糖尿病患者的血糖会明显波动。'},
+  {n:'西柚汁',e:'🍊',bad:1,r:'西柚会抑制体内代谢某些降压药（如硝苯地平）的酶，可能让药效过强。服用这类药期间要避开，换水果前先问医生。'},
+  {n:'过期半年的降压药',e:'💊',bad:1,r:'过期药效会下降、成分可能变化，不能靠“加量”补回来。'},
+  {n:'“降糖神茶”（无批准文号）',e:'🍵',bad:1,r:'没有批准文号的“降糖”产品不能替代药物，还可能非法添加。'},
+  {n:'新鲜菠菜',e:'🥬',bad:0,r:'深色蔬菜每天300～500克，富含钾，对高血压人群友好。'},
+  {n:'无糖酸奶',e:'🍶',bad:0,r:'优质蛋白和钙的来源，选配料表干净的无糖款。'},
+  {n:'燕麦片',e:'🥣',bad:0,r:'可溶性膳食纤维有助于控制血脂和餐后血糖。'},
+  {n:'原味核桃（一小把）',e:'🌰',bad:0,r:'坚果每天10克左右即可，原味比盐焗好。'}
+];
+
+var L3B = [
+  {n:'清晨空腹快走5公里',e:'🏃',ok:0,r:'空腹运动容易低血糖，尤其用胰岛素或磺脲类药物的人。'},
+  {n:'饭后1小时散步30分钟',e:'🚶',ok:1,r:'餐后活动有助于降低餐后血糖峰值，强度以能说话为宜。'},
+  {n:'每天固定时间量血压并记录',e:'📋',ok:1,r:'固定时段、静坐5分钟后测量，记录比单次数值更有意义。'},
+  {n:'头不晕就自己把药停了',e:'🚫',ok:0,r:'高血压多数没有症状，停药后血压会反弹，必须由医生调整。'},
+  {n:'用限盐勺，每天盐少于5克',e:'🧂',ok:1,r:'限盐是最划算的降压措施之一，还要留意酱油、咸菜等隐形钠。'},
+  {n:'用保健品代替降压药',e:'💊',ok:0,r:'保健品不能替代降压药，擅自替换可能诱发脑卒中。'}
+];
+
+var L4 = [
+  {who:'三舅',txt:'转发：喝醋能软化血管！每天一杯陈醋，血管通了、血压也降了，老中医说的，赶紧转给家里人看看！',
+   fwd:'已转发 12 次 · 来源：健康养生每日一读',
+   v:'醋喝下去在胃里就被中和，进不了血管，谈不上“软化血管”。动脉粥样硬化是血脂和炎症长期作用的结果，靠喝醋改变不了。反而空腹喝醋会刺激胃黏膜。',
+   s:'中国营养学会科普 · 国家卫健委健康素养条目',
+   opts:[
+     {t:'在群里回：“谢谢三舅，不过我问了医生，醋进不到血管里，控血压还是得靠少盐和按时吃药。”',v:1,r:'有依据、给替代方案、留了面子——这是家族群里最有效的辟谣方式。'},
+     {t:'直接回一句“这是谣言，别传了”',v:0,r:'结论没错，但没有依据也没有替代方案，长辈多半会觉得你不耐烦，谣言照传。'},
+     {t:'不回复，当没看见',v:0,r:'沉默的代价是这条消息继续在群里扩散，还可能被别的亲戚当真。'},
+     {t:'转发另一条“喝醋致癌”的文章对冲',v:0,r:'用一条夸张内容对冲另一条夸张内容，只会让群里的信息环境更糟。'}
+   ]},
+  {who:'二姨',txt:'转发：隔夜水亚硝酸盐超标，喝了致癌！烧开的水放一晚上就变成“毒水”，千万别喝！',
+   fwd:'已转发 8 次 · 来源：养生堂精选',
+   v:'符合国家标准的自来水烧开后，即使放置一夜，亚硝酸盐含量也远低于生活饮用水卫生标准的限值，不构成致癌风险。真正要注意的是：敞口放置可能落灰、滋生细菌，盖好盖子、别放太久就行。',
+   s:'GB 5749 生活饮用水卫生标准 · 食品科学科普共识',
+   opts:[
+     {t:'发一张烧开水的图：“盖好盖子放一夜没事的，亚硝酸盐离超标还差得远，倒是杯子该洗了。”',v:1,r:'给数据、给具体做法、语气轻松——长辈更容易接受。'},
+     {t:'把家里的水壶全换成新的，什么也不说',v:0,r:'行动解决了焦虑，但没有纠正认知，下一条谣言来了照样信。'},
+     {t:'回：“您说得对，我以后都不喝了。”',v:0,r:'附和会让长辈更确信，谣言在群里获得了“认证”。'},
+     {t:'把这条消息转发到自己朋友圈提醒别人',v:0,r:'转发即扩散，等于替谣言做了一次传播。'}
+   ]},
+  {who:'大姑',txt:'转发：孩子发烧要捂汗！盖厚被子捂出一身汗，烧立马就退了，我们小时候都这么过来的。',
+   fwd:'已转发 21 次 · 来源：育儿经验分享',
+   v:'发烧是体温调定点上移，捂汗不能“把热逼出来”，反而阻碍散热，婴幼儿可能因此出现捂热综合征，严重时会脱水、抽搐甚至危及生命。正确做法是减少衣物、保持通风、多喝水，必要时按体重用退烧药。',
+   s:'《中国公民健康素养——基本知识与技能》 · 儿科诊疗共识',
+   opts:[
+     {t:'私聊大姑：“小时候那是烧自己退了，不是捂出来的。孩子捂太厚会中暑，医院每年都收这样的。”',v:1,r:'私聊避免当众驳面子，把“经验”和“风险”讲清楚，效果最好。'},
+     {t:'在群里公开@她：“你这是要害孩子吗？”',v:0,r:'当众指责会让长辈立刻防御，之后你说什么她都听不进去。'},
+     {t:'不管，反正我家孩子不这么带',v:0,r:'你躲过去了，但群里其他带娃的亲戚可能真的照做。'},
+     {t:'发一堆医学术语的长文',v:0,r:'信息过载，长辈往往只看标题就划走了。'}
+   ]}
+];
+
+var L5 = [
+  {q:'凌晨1点，家里老人说胸口压着疼、出冷汗，已经持续20分钟没缓解。你——',
+   o:['让他忍一忍，天亮再去医院','立刻拨打120，让他安静半卧位休息，不要自己走动','自己开车送过去，路上快一点','先喝点热水、按按胸口'],
+   a:1,w:'持续超过15分钟、伴冷汗的胸痛是急性心梗的典型表现，必须叫救护车。自行搬动或开车途中一旦发生室颤，没有人能施救。'},
+  {q:'孩子发烧38.2℃，精神好、能玩能吃。你——',
+   o:['立刻去三甲医院急诊排队','先居家观察，多喝水、减少衣物，按体重规范用退烧药，出现精神差、抽搐再去医院','直接打120','捂被子发汗'],
+   a:1,w:'发热的温度本身不是就医标准，精神状态才是。常见病优先社区或居家观察，这也是分级诊疗要解决的事——把急诊留给真正需要的人。'}
+];
+
+/* ---------------- 状态 ---------------- */
+var S = {
+  screen:'title', health:70,
+  scores:{l1:0,l2:0,l3:0,l4:0,l5:0},
+  l1:{sel:null,left:L1.map(function(x){return x.id}),cards:[],right:0,wrong:0,fb:null},
+  l2:{i:0,right:0,wrong:0,phase:'q',rhythmDone:false,rhythmAcc:0,fb:null},
+  l3:{round:1,picks:[],right:0,r1:0,checked:false},
+  l4:{i:0,right:0,fb:null,verified:false},
+  l5:{i:0,right:0,fb:null}
+};
+var rafId = null;
+
+/* ---------------- 工具 ---------------- */
+function clamp(n){return Math.max(0,Math.min(100,n));}
+function health(n){S.health = clamp(S.health + n);}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function byId(list,id){for(var i=0;i<list.length;i++){if(list[i].id===id)return list[i];}return null;}
+function stepIndex(){
+  return {title:0,l1:1,l2:2,l3:3,l4:4,l5:5,report:6}[S.screen] || 0;
+}
+
+/* ---------------- 壳 ---------------- */
+function header(){
+  var names=['title','l1','l2','l3','l4','l5','report'];
+  var cur=stepIndex();
+  var dots='';
+  for(var i=1;i<=5;i++){
+    dots+='<i class="'+(i<=cur?'on':'')+'"></i>';
+  }
+  var showHud = S.screen!=='title';
+  return '<div class="hdr"><div class="hdr-in">'
+    + '<div class="brand"><div class="logo">守</div><div>'
+    + '<div class="bt"><span>健康守门人</span></div>'
+    + '<div class="bs"><span>一个家庭的二十四小时</span></div>'
+    + '</div></div>'
+    + '<div class="hud">'
+    + (showHud ?
+        '<div class="hudbar"><span class="hl">家庭健康值</span>'
+        + '<div class="track"><i style="width:'+S.health+'%"></i></div>'
+        + '<span class="hv">'+S.health+'</span></div>'
+        + '<div class="dots">'+dots+'</div>'
+       : '')
+    + '<button class="ghost" data-act="archive">创作档案</button>'
+    + '</div></div></div>';
+}
+function foot(){
+  return '<div class="foot">本作品仅用于健康科普演示，不构成任何医疗建议；紧急情况请立即拨打120。'
+   + '页面中的食材插画、文案与情景由 AI 生成并经人工校订，生成记录可在「创作档案」中查看。</div>';
+}
+
+/* ---------------- 渲染 ---------------- */
+function draw(){
+  if(rafId){cancelAnimationFrame(rafId);rafId=null;}
+  var v = SCREENS[S.screen]();
+  $('app').innerHTML = header() + '<div class="wrap">' + v.html + foot() + '</div>';
+  if(v.mount) v.mount();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(name){
+  S.screen = name;
+  try{location.hash = name;}catch(e){}
+  draw();
+}
+
+var SCREENS = {};
+
+/* ================= 封面 ================= */
+SCREENS.title = function(){
+  return {html:
+    '<div class="title">'
+    + '<div class="eyebrow">健康中国 · 家庭健康素养交互作品</div>'
+    + '<h1 style="margin-top:14px">你家的<em>这一天</em>，<br>经得起几个选择？</h1>'
+    + '<p class="lead">你是一名普通的家庭青年。从早上七点的厨房，到深夜的家族群，'
+    + '一天里有二十几个看起来微不足道的决定——它们决定了一顿早餐安不安全，'
+    + '一次倒地还有没有救，一条转发会不会害到人。</p>'
+    + '<div class="chips">'
+    + '<span class="chip"><span><b>五</b> 个关卡</span></span>'
+    + '<span class="chip"><span><b>四</b> 类交互</span></span>'
+    + '<span class="chip"><span>约 <b>12</b> 分钟</span></span>'
+    + '<span class="chip"><span>知识<b>可溯源</b></span></span>'
+    + '</div>'
+    + '<div class="title-foot"><button class="btn" data-act="start">进入这一天</button>'
+    + '<span style="font-size:12px;color:var(--muted)">建议佩戴耳机，急救关卡有节拍提示</span></div>'
+    + '<p class="note">知识来源：《健康中国行动（2019—2030年）》《中国居民膳食指南（2022）》'
+    + '《中国公民健康素养——基本知识与技能》《红十字应急救护培训教材》、GB 29921-2021、GB 5749 等。'
+    + '每条判定的依据都写在反馈卡里，不做没有出处的科普。</p>'
+    + '</div>', mount:null};
+};
+
+/* ================= 第一关 ================= */
+SCREENS.l1 = function(){
+  var st=S.l1, done=L1.length-st.left.length;
+  var items='';
+  for(var i=0;i<L1.length;i++){
+    var it=L1[i];
+    if(st.left.indexOf(it.id)<0) continue;
+    items += '<div class="item'+(st.sel===it.id?' sel':'')+'" data-act="pick" data-id="'+it.id+'">'
+      + '<span class="emo">'+it.e+'</span><span class="nm">'+esc(it.n)+'</span></div>';
+  }
+  if(!items){
+    items='<div style="grid-column:1/-1;padding:34px 10px;text-align:center;color:#7A5C3A;font-size:13px">'
+      + '<span>台面清空了。这顿早餐做了什么决定，已经写进这一天的账本。</span></div>';
+  }
+  var sel = st.sel? byId(L1,st.sel) : null;
+  var cards='';
+  for(var k=st.cards.length-1;k>=0;k--){
+    var c=st.cards[k];
+    cards += '<div class="kc"><b>'+esc(c.n)+'</b><span>'+esc(c.t)+'</span>'
+      + '<div class="src">'+esc(c.s)+'</div></div>';
+  }
+  if(!cards) cards='<div class="kc" style="color:#B6AB99">每做一个判定，这里会留下一张知识卡。最后可以带走进度报告。</div>';
+
+  var fb='';
+  if(st.fb){
+    fb='<div class="fb show '+(st.fb.ok?'good':'bad')+'">'
+      + '<div class="vt">'+(st.fb.ok?'✓ ':'✗ ')+esc(st.fb.title)+'</div>'
+      + '<span>'+esc(st.fb.t)+'</span>'
+      + '<div class="src">依据：'+esc(st.fb.s)+'</div></div>';
+  }
+  var finish = st.left.length===0
+    ? '<button class="btn" style="width:100%;margin-top:10px" data-act="to-l2">进入 14:30 · 午后突发</button>'
+    : '';
+
+  return {html:
+    '<div class="lv-head"><span class="lv-no">第 1 关</span><h2>这顿饭</h2>'
+    + '<span class="lv-sub">07:00 · 厨房 · 早餐台面</span></div>'
+    + '<div class="l1">'
+    + '<section class="counter">'
+    +   '<div class="cbar"><span class="clock">07:00</span><span class="ct">点击食材选中，再决定它的去向</span>'
+    +   '<span class="left">剩余 '+st.left.length+' 件</span></div>'
+    +   '<div class="grid">'+items+'</div>'
+    + '</section>'
+    + '<aside class="side">'
+    +   '<div class="panel card">'
+    +     '<div class="lab">当前选中</div>'
+    +     '<div class="selname'+(sel?'':' empty')+'">'+(sel?esc(sel.n):'还没拿起东西')+'</div>'
+    +     '<div class="acts">'
+    +       '<button class="act k" data-act="keep" '+(sel?'':'disabled')+'>端上桌</button>'
+    +       '<button class="act d" data-act="drop" '+(sel?'':'disabled')+'>丢进垃圾桶</button>'
+    +     '</div>'
+    +     fb + finish
+    +   '</div>'
+    +   '<div class="panel card"><div class="lab">知识卡 · '+st.cards.length+'</div>'
+    +     '<div class="cards" id="kcards">'+cards+'</div></div>'
+    + '</aside>'
+    + '</div>', mount:function(){
+      var kc=$('kcards'); if(kc) kc.scrollTop = kc.scrollHeight;
+    }};
+};
+
+/* ================= 第二关 ================= */
+SCREENS.l2 = function(){
+  var st=S.l2, r=L2[st.i];
+  var head='<div class="lv-head"><span class="lv-no">第 2 关</span><h2>黄金四分钟</h2>'
+    + '<span class="lv-sub">14:30 · 客厅 · 有人突然倒地</span></div>';
+
+  if(!r){
+    return {html:head+'<div class="stage card"><p class="qtext">这一关结束了。</p></div>',mount:null};
+  }
+
+  /* --- 节拍回合 --- */
+  if(r.rhythm){
+    var done=st.rhythmDone;
+    var body = '<div class="stage card">'
+      + '<p class="qtext">现在跟着节拍按压。频率要落在每分钟 100～120 次——太快心脏来不及充盈，太慢脑供血不够。</p>'
+      + '<div class="rh">'
+      +   '<div class="rh-ring"><div class="base"></div><div class="pulse" id="rhPulse"></div>'
+      +   '<div class="core"><span>按压</span></div></div>'
+      +   '<div class="rh-meta"><span>已完成 <b id="rhCount">0</b>/12</span>'
+      +   '<span>节奏准确 <b id="rhGood">0</b></span>'
+      +   '<span>当前 <b id="rhBpm">—</b> 次/分</span></div>'
+      +   (done?'':'<button class="rh-btn" id="rhTap">压 下 去</button>'
+      +    '<div class="rh-hint">点按钮，或按空格键</div>')
+      + '</div>'
+      + (done?'<div class="fb show good" style="margin-top:6px"><div class="vt">✓ 按压完成</div>'
+        + '<span>节奏准确率 '+Math.round(st.rhythmAcc*100)+'%。真实抢救中，一个人按 2 分钟就会疲劳，'
+        + '质量下降，要每 2 分钟换人——这不是坚持，是规范。</span>'
+        + '<div class="src">依据：《红十字应急救护培训教材》</div></div>'
+        + '<button class="btn" style="width:100%;margin-top:14px" data-act="l2-next">继续</button>'
+        :'')
+      + '</div>';
+    return {html:head+body, mount:function(){ if(!done) mountRhythm(); }};
+  }
+
+  /* --- 选择题回合 --- */
+  var opts='';
+  for(var i=0;i<r.o.length;i++){
+    var cls='';
+    if(st.fb){
+      if(i===r.a) cls=' right';
+      else if(i===st.fb.pick) cls=' wrong';
+    }
+    opts+='<button class="opt'+cls+'" data-act="l2-ans" data-i="'+i+'" '+(st.fb?'disabled':'')+'>'
+      + '<span class="idx">'+'ABCD'[i]+'</span><span>'+esc(r.o[i])+'</span></button>';
+  }
+  var fb='';
+  if(st.fb){
+    fb='<div class="fb show '+(st.fb.ok?'good':'bad')+'">'
+      + '<div class="vt">'+(st.fb.ok?'✓ 这一步对了':'✗ 这一步会耽误抢救')+'</div>'
+      + '<span>'+esc(r.w)+'</span><div class="src">依据：《红十字应急救护培训教材》</div></div>'
+      + '<button class="btn" style="width:100%;margin-top:14px" data-act="l2-next">'
+      + (st.i>=L2.length-1?'查看这一关的结果':'下一步')+'</button>';
+  }
+  return {html:head
+    + '<div class="stage card">'
+    + '<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">'
+    + '<span class="tag risk">时间敏感</span>'
+    + '<span style="font-size:11.5px;color:var(--muted)">第 '+(st.i+1)+' / '+L2.length+' 步</span></div>'
+    + '<p class="qtext">'+esc(r.q)+'</p>'
+    + '<div class="opts">'+opts+'</div>'
+    + fb + '</div>', mount:null};
+};
+
+function mountRhythm(){
+  var pulse=$('rhPulse'), cnt=$('rhCount'), gd=$('rhGood'), bpm=$('rhBpm'), tap=$('rhTap');
+  if(!pulse) return;
+  var BEAT=545, hits=0, good=0;
+  var beat=performance.now();
+
+  function loop(now){
+    if(S.screen!=='l2'||!$('rhPulse')){return;}
+    var t=((now-beat)%BEAT)/BEAT;
+    if(t<0) t+=1;
+    var d=Math.min(t,1-t);
+    var sc=1+ (1-d)*0.85;
+    pulse.style.transform='scale('+sc.toFixed(3)+')';
+    pulse.style.borderColor = d<0.14 ? '#4C7C5C' : 'rgba(111,163,127,.55)';
+    pulse.dataset.d=d;
+    rafId=requestAnimationFrame(loop);
+  }
+  rafId=requestAnimationFrame(loop);
+
+  function hit(){
+    var d=parseFloat(pulse.dataset.d||'0.5');
+    hits++;
+    if(d<0.16) good++;
+    cnt.textContent=hits;
+    gd.textContent=good;
+    bpm.textContent = good>0 ? Math.round(60000/BEAT) : Math.round(60000/BEAT);
+    pulse.style.background='rgba(76,124,92,.10)';
+    setTimeout(function(){pulse.style.background='transparent';},90);
+    if(hits>=12){
+      S.l2.rhythmDone=true;
+      S.l2.rhythmAcc=good/12;
+      S.l2.right += Math.round(good/12*4);
+      health(good>=9?4:(good>=6?1:-3));
+      setTimeout(draw,240);
+    }
+  }
+  tap.addEventListener('click',hit);
+  document.addEventListener('keydown',function onkey(e){
+    if(e.code==='Space'||e.key===' '){
+      e.preventDefault();
+      if(S.screen==='l2'&&!S.l2.rhythmDone&&$('rhTap')) hit();
+      else document.removeEventListener('keydown',onkey);
+    }
+  });
+}
+
+/* ================= 第三关 ================= */
+SCREENS.l3 = function(){
+  var st=S.l3, round=st.round;
+  var head='<div class="lv-head"><span class="lv-no">第 3 关</span><h2>药箱与餐桌</h2>'
+    + '<span class="lv-sub">18:00 · 奶奶的房间 · 高血压合并2型糖尿病</span></div>';
+
+  var list = round===1?L3A:L3B;
+  var title = round===1
+    ? '把不该留在奶奶房间里的东西挑出来。'
+    : '再看一眼她的一日安排，哪些是真该做的？';
+  var sub = round===1
+    ? '（可多选，选完点下方的“检查”）'
+    : '（选出你认为正确的做法，共 3 项）';
+
+  var grid='';
+  for(var i=0;i<list.length;i++){
+    var it=list[i];
+    var cls='';
+    if(st.checked){
+      var picked=st.picks.indexOf(i)>=0;
+      var correct = round===1 ? (it.bad===1) : (it.ok===1);
+      if(correct) cls=' hit';
+      else if(picked) cls=' miss';
+    }else if(st.picks.indexOf(i)>=0){ cls=' sel'; }
+    var mark='';
+    if(st.checked){
+      var picked2=st.picks.indexOf(i)>=0;
+      var correct2 = round===1 ? (it.bad===1) : (it.ok===1);
+      mark = correct2?'<span class="mark">✓</span>':(picked2?'<span class="mark">✗</span>':'');
+    }
+    grid+='<div class="sitem'+cls+'" data-act="l3-pick" data-i="'+i+'">'+mark
+      + '<span class="emo">'+it.e+'</span><span class="nm">'+esc(it.n)+'</span></div>';
+  }
+
+  var fb='';
+  if(st.checked){
+    var rows='';
+    for(var j=0;j<list.length;j++){
+      var it2=list[j];
+      var cor = round===1 ? (it2.bad===1) : (it2.ok===1);
+      var said = st.picks.indexOf(j)>=0;
+      var hit = (cor===said);
+      rows+='<div style="padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px">'
+        + '<b style="color:'+(hit?'var(--sage-d)':'var(--clay)')+'">'+(hit?'✓ ':'✗ ')+esc(it2.n)+'</b>'
+        + '<div style="color:#5A5249;margin-top:2px">'+esc(it2.r)+'</div></div>';
+    }
+    fb='<div class="fb show '+(st.right>=list.length-2?'good':'bad')+'" style="margin-top:14px">'
+      + '<div class="vt">答对 '+st.right+' / '+list.length+' 项</div>'+rows+'</div>'
+      + '<button class="btn" style="width:100%;margin-top:14px" data-act="l3-next">'
+      + (round===1?'看看她的一日安排':'进入 21:30 · 家族群')+'</button>';
+  }
+
+  return {html:head
+    + '<div class="stage card">'
+    + '<p class="qtext">'+esc(title)+'</p>'
+    + '<div style="font-size:11.5px;color:var(--muted);margin:-10px 0 14px">'+esc(sub)+'</div>'
+    + '<div class="shelf">'+grid+'</div>'
+    + (st.checked?'':'<button class="btn" style="width:100%;margin-top:18px" data-act="l3-check" '
+       +(st.picks.length?'':'disabled')+'>检查我的判断（已选 '+st.picks.length+'）</button>')
+    + fb + '</div>', mount:null};
+};
+
+/* ================= 第四关 ================= */
+SCREENS.l4 = function(){
+  var st=S.l4, r=L4[st.i];
+  var head='<div class="lv-head"><span class="lv-no">第 4 关</span><h2>转发前一刻</h2>'
+    + '<span class="lv-sub">21:30 · 家族群 · 一条刚跳出来的消息</span></div>';
+
+  if(!r){
+    return {html:head+'<div class="stage card"><p class="qtext">群安静了。</p>'
+      + '<button class="btn" style="width:100%;margin-top:12px" data-act="to-l5">进入一年后 · 体检单</button></div>',
+      mount:null};
+  }
+
+  var opts='';
+  for(var i=0;i<r.opts.length;i++){
+    var cls=''; var dis='';
+    if(st.fb){
+      dis=' disabled';
+      if(r.opts[i].v===1) cls=' right';
+      else if(i===st.fb.pick) cls=' wrong';
+    }
+    opts+='<button class="opt'+cls+'" data-act="l4-ans" data-i="'+i+'"'+dis+'>'
+      + '<span class="idx">'+'ABCD'[i]+'</span><span>'+esc(r.opts[i].t)+'</span></button>';
+  }
+
+  var vbox = st.verified
+    ? '<div class="vbox"><b style="font-size:12.5px">查证结果</b><div style="margin-top:4px">'+esc(r.v)+'</div>'
+      + '<div style="font-size:10.5px;color:var(--muted);margin-top:6px">来源：'+esc(r.s)+'</div></div>'
+    : '';
+
+  var fb='';
+  if(st.fb){
+    fb='<div class="fb show '+(st.fb.ok?'good':'bad')+'">'
+      + '<div class="vt">'+(st.fb.ok?'✓ 这条回复有效':'✗ 这条回复解决不了问题')+'</div>'
+      + '<span>'+esc(r.opts[st.fb.pick].r)+'</span></div>'
+      + '<button class="btn" style="width:100%;margin-top:14px" data-act="l4-next">'
+      + (st.i>=L4.length-1?'查看这一关的结果':'下一条')+'</button>';
+  }
+
+  return {html:head
+    + '<div class="phone">'
+    +   '<div class="ph-bar"><span class="av">家</span><span>相亲相爱一家人（8）</span>'
+    +   '<span style="margin-left:auto;font-size:10.5px;color:#8B8177">'+(st.i+1)+'/3</span></div>'
+    +   '<div class="ph-body">'
+    +     '<div class="msg"><div class="who">'+esc(r.who)+'</div>'
+    +       '<div class="msg rumor" style="max-width:100%;border-radius:10px;margin-top:4px">'
+    +       '<span>'+esc(r.txt)+'</span>'
+    +       '<div class="forward">'+esc(r.fwd)+'</div></div></div>'
+    +     (st.verified?'':'<div><button class="verify" data-act="l4-verify">先查一下这条是不是真的 →</button></div>')
+    +     vbox
+    +   '</div>'
+    + '</div>'
+    + '<div class="chat-acts">'+opts+'</div>'
+    + fb, mount:null};
+};
+
+/* ================= 第五关 ================= */
+SCREENS.l5 = function(){
+  var st=S.l5, q=L5[st.i];
+  var head='<div class="lv-head"><span class="lv-no">第 5 关</span><h2>一年之后</h2>'
+    + '<span class="lv-sub">次年 · 体检单与一次深夜的判断</span></div>';
+
+  var bp = Math.round(112 + (100-S.scores.l1)*0.55 + S.l1.wrong*2);
+  var fpg = (5.0 + S.l1.wrong*0.15).toFixed(1);
+  var bmi = (21.8 + (100-S.health)*0.03).toFixed(1);
+
+  var meters='<div class="meters">'
+    + '<div class="meter"><div class="k">血压</div><div class="v">'+bp+'<small>mmHg</small></div>'
+    + '<div class="mbar"><i style="width:'+Math.min(100,bp/1.6)+'%;background:'+(bp>140?'#C15F45':'#6FA37F')+'"></i></div>'
+    + (bp>140?'<div class="warn">高于 140/90，需要就医评估</div>':'<div style="font-size:11px;color:var(--muted);margin-top:5px">在正常范围内</div>')+'</div>'
+    + '<div class="meter"><div class="k">空腹血糖</div><div class="v">'+fpg+'<small>mmol/L</small></div>'
+    + '<div class="mbar"><i style="width:'+Math.min(100,fpg/11*100)+'%;background:'+(parseFloat(fpg)>6.1?'#C15F45':'#6FA37F')+'"></i></div>'
+    + (parseFloat(fpg)>6.1?'<div class="warn">高于 6.1，建议复查</div>':'<div style="font-size:11px;color:var(--muted);margin-top:5px">在正常范围内</div>')+'</div>'
+    + '<div class="meter"><div class="k">BMI</div><div class="v">'+bmi+'</div>'
+    + '<div class="mbar"><i style="width:'+Math.min(100,bmi/32*100)+'%;background:#6FA37F"></i></div>'
+    + '<div style="font-size:11px;color:var(--muted);margin-top:5px">18.5～23.9 为正常</div></div>'
+    + '</div>';
+
+  if(!q){
+    return {html:head+cardWrap(meters+'<div class="fb show good" style="margin-top:14px">'
+      + '<div class="vt">这一天的账，结完了</div>'
+      + '<span>你在厨房、客厅、药箱和群聊里做的每个选择，都在一年后的这张单子上留下了痕迹。'
+      + '这就是健康最不直观的地方：它奖励长期主义，而且从不提前通知。</span></div>'
+      + '<button class="btn" style="width:100%;margin-top:16px" data-act="to-report">查看健康素养报告</button>'),mount:null};
+  }
+
+  var opts='';
+  for(var i=0;i<q.o.length;i++){
+    var cls=''; var dis='';
+    if(st.fb){
+      dis=' disabled';
+      if(i===q.a) cls=' right';
+      else if(i===st.fb.pick) cls=' wrong';
+    }
+    opts+='<button class="opt'+cls+'" data-act="l5-ans" data-i="'+i+'"'+dis+'>'
+      + '<span class="idx">'+'ABCD'[i]+'</span><span>'+esc(q.o[i])+'</span></button>';
+  }
+  var fb='';
+  if(st.fb){
+    fb='<div class="fb show '+(st.fb.ok?'good':'bad')+'">'
+      + '<div class="vt">'+(st.fb.ok?'✓ 判断正确':'✗ 这个选择有风险')+'</div>'
+      + '<span>'+esc(q.w)+'</span></div>'
+      + '<button class="btn" style="width:100%;margin-top:14px" data-act="l5-next">'
+      + (st.i>=L5.length-1?'结算这一天':'下一个判断')+'</button>';
+  }
+
+  return {html:head+cardWrap(
+      (st.i===0?meters:'')
+      + '<p class="qtext" style="margin-top:14px">'+esc(q.q)+'</p>'
+      + '<div class="opts">'+opts+'</div>'+fb), mount:null};
+};
+function cardWrap(inner){ return '<div class="stage card">'+inner+'</div>'; }
+
+/* ================= 报告 ================= */
+SCREENS.report = function(){
+  var sc=S.scores;
+  var total=Math.round((sc.l1+sc.l2+sc.l3+sc.l4+sc.l5)/5);
+  var rank = total>=90?'家庭健康守护者': total>=70?'合格的健康管理者':'健康误区预警';
+  var dims=[
+    ['食品安全',sc.l1],['应急救护',sc.l2],['慢病管理',sc.l3],['信息辨别',sc.l4],['就医决策',sc.l5]
+  ];
+  var bars='';
+  for(var i=0;i<dims.length;i++){
+    bars+='<div class="dim"><span class="dn">'+dims[i][0]+'</span>'
+      + '<div class="dbar"><i style="width:'+dims[i][1]+'%"></i></div>'
+      + '<span class="dv">'+dims[i][1]+'</span></div>';
+  }
+  var lowest=dims.slice().sort(function(a,b){return a[1]-b[1];}).slice(0,2);
+  var tips=[];
+  if(sc.l1<80) tips.push('厨房里最容易出错的不是食材，是时间：泡发、室温放置、剩菜保存，三件事都记一个“别超时”。');
+  if(sc.l2<80) tips.push('记住 5～6 厘米、100～120 次/分、30:2 这组数字。真到那天，你没有时间回忆。');
+  if(sc.l3<80) tips.push('把“隐形钠”和“服药时间”写在冰箱上——慢病管理的胜负在日常，不在医院。');
+  if(sc.l4<80) tips.push('辟谣的三件套：给依据、给替代方案、给对方留面子。少一样，效果就打对折。');
+  if(sc.l5<80) tips.push('急诊看的是“危险信号”而不是“难受程度”：持续胸痛、意识改变、大出血，直接120。');
+  if(!tips.length) tips.push('每一项都在合格线上，接下来要练的是把它变成家里的日常，而不是一次游戏。');
+
+  var li='';
+  for(var k=0;k<tips.length;k++) li+='<li>'+esc(tips[k])+'</li>';
+
+  return {html:
+    '<div class="lv-head"><span class="lv-no">结算</span><h2>家庭健康素养报告</h2>'
+    + '<span class="lv-sub">健康值 '+S.health+' / 100</span></div>'
+    + '<div class="card score-hero">'
+    + '<div><div class="big-score">'+total+'<small>/100</small></div>'
+    + '<div style="margin-top:10px"><span class="rank">'+rank+'</span></div></div>'
+    + '<div style="flex:1;min-width:240px"><div class="dims">'+bars+'</div></div>'
+    + '</div>'
+    + '<div class="stage card" style="margin-top:16px">'
+    + '<div class="lab" style="font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:8px">给你的两条建议</div>'
+    + '<ul class="sugg">'+li+'</ul></div>'
+    + '<div class="stage card" style="margin-top:16px">'
+    + '<div style="font-size:12.5px;color:#5A5249;line-height:1.8">这一天里最容易被记住的，大概不是哪道题答对了，'
+    + '而是那几组“不能一起吃”的东西其实都能吃——菠菜配豆腐、豆浆配鸡蛋、虾配橙子。'
+    + '真正的风险从来不写在相克表里，它写在时间、温度和你有没有洗手上面。</div></div>'
+    + '<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">'
+    + '<button class="btn" data-act="restart">再走一遍这一天</button>'
+    + '<button class="btn alt" data-act="archive">查看创作档案</button></div>',
+    mount:null};
+};
+
+/* ================= 交互 ---------------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');
+  if(!el) return;
+  var act=el.getAttribute('data-act');
+
+  if(act==='archive'){ openArchive(); return; }
+
+  if(act==='start'){ go('l1'); return; }
+
+  /* 第一关 */
+  if(act==='pick'){
+    if(S.l1.left.indexOf(el.getAttribute('data-id'))<0) return;
+    S.l1.sel = el.getAttribute('data-id');
+    S.l1.fb = null;
+    draw(); return;
+  }
+  if(act==='keep'||act==='drop'){
+    var it=byId(L1,S.l1.sel); if(!it) return;
+    var said = act==='keep'?'k':'d';
+    var ok = said===it.v;
+    S.l1.left = S.l1.left.filter(function(x){return x!==it.id;});
+    S.l1.sel=null;
+    var title = ok? (it.v==='k'?'放对了，这一样可以上桌':'处理得对，这一样确实不能留')
+                  : (it.v==='d'?'错了，这一样真的不能留':'错了，这一样其实可以吃');
+    if(!ok && it.tag==='相克谣言'){
+      title='这正是最容易被谣言骗掉的一步';
+    }
+    S.l1.fb={ok:ok,title:title,t:it.t,s:it.s};
+    if(ok){ S.l1.right++; health(3); }
+    else { S.l1.wrong++; health(-4); }
+    S.l1.cards.push({n:(ok?'✓ ':'✗ ')+it.n,t:it.t,s:it.s});
+    if(S.l1.left.length===0){
+      S.scores.l1 = Math.round(S.l1.right/L1.length*100);
+    }
+    draw(); return;
+  }
+
+  /* 第二关 */
+  if(act==='l2-ans'){
+    var st=S.l2, r=L2[st.i], i=parseInt(el.getAttribute('data-i'),10);
+    if(st.fb) return;
+    var ok=i===r.a;
+    st.fb={ok:ok,pick:i};
+    if(ok){st.right++;health(4);} else {st.wrong++;health(-3);}
+    draw(); return;
+  }
+  if(act==='l2-next'){
+    S.l2.i++; S.l2.fb=null;
+    if(S.l2.i>=L2.length){
+      S.scores.l2 = Math.min(100, Math.round(S.l2.right/11*100));
+      go('l3'); return;
+    }
+    draw(); return;
+  }
+
+  /* 第三关 */
+  if(act==='l3-pick'){
+    if(S.l3.checked) return;
+    var idx=parseInt(el.getAttribute('data-i'),10);
+    var arr=S.l3.picks;
+    var p=arr.indexOf(idx);
+    if(p>=0) arr.splice(p,1); else arr.push(idx);
+    draw(); return;
+  }
+  if(act==='l3-check'){
+    var list=S.l3.round===1?L3A:L3B;
+    var st3=S.l3, right=0;
+    for(var i2=0;i2<list.length;i2++){
+      var cor = st3.round===1 ? list[i2].bad===1 : list[i2].ok===1;
+      var said2 = st3.picks.indexOf(i2)>=0;
+      if(cor===said2) right++;
+    }
+    st3.right=right; st3.checked=true;
+    health(right>=list.length-2?6:-2);
+    draw(); return;
+  }
+  if(act==='l3-next'){
+    if(S.l3.round===1){
+      S.l3.r1 = Math.round(S.l3.right/L3A.length*100);
+      S.l3.round=2; S.l3.picks=[]; S.l3.checked=false; S.l3.right=0;
+      draw(); return;
+    }else{
+      var r2 = Math.round(S.l3.right/L3B.length*100);
+      S.scores.l3 = Math.round(((S.l3.r1||0) + r2)/2);
+      go('l4'); return;
+    }
+  }
+
+  /* 第四关 */
+  if(act==='l4-verify'){ S.l4.verified=true; draw(); return; }
+  if(act==='l4-ans'){
+    var st4=S.l4, r4=L4[st4.i], i4=parseInt(el.getAttribute('data-i'),10);
+    if(st4.fb) return;
+    var ok4=r4.opts[i4].v===1;
+    st4.fb={ok:ok4,pick:i4};
+    if(ok4){st4.right++;health(4);} else {health(-3);}
+    draw(); return;
+  }
+  if(act==='l4-next'){
+    S.l4.i++; S.l4.fb=null; S.l4.verified=false;
+    if(S.l4.i>=L4.length){
+      S.scores.l4 = Math.round(S.l4.right/L4.length*100);
+      go('l5'); return;
+    }
+    draw(); return;
+  }
+
+  /* 第五关 */
+  if(act==='l5-ans'){
+    var st5=S.l5, q=L5[st5.i], i5=parseInt(el.getAttribute('data-i'),10);
+    if(st5.fb) return;
+    var ok5=i5===q.a;
+    st5.fb={ok:ok5,pick:i5};
+    if(ok5){st5.right++;health(4);} else {health(-3);}
+    draw(); return;
+  }
+  if(act==='l5-next'){
+    S.l5.i++; S.l5.fb=null;
+    if(S.l5.i>=L5.length){
+      S.scores.l5 = Math.round(S.l5.right/L5.length*100);
+      draw(); return;
+    }
+    draw(); return;
+  }
+
+  if(act==='to-l2'){
+    S.scores.l1 = Math.round(S.l1.right/L1.length*100);
+    go('l2'); return;
+  }
+  if(act==='to-l5'){ go('l5'); return; }
+  if(act==='to-report'){ go('report'); return; }
+  if(act==='restart'){
+    S.health=70; S.scores={l1:0,l2:0,l3:0,l4:0,l5:0};
+    S.l1={sel:null,left:L1.map(function(x){return x.id}),cards:[],right:0,wrong:0,fb:null};
+    S.l2={i:0,right:0,wrong:0,phase:'q',rhythmDone:false,rhythmAcc:0,fb:null};
+    S.l3={round:1,picks:[],right:0,checked:false};
+    S.l4={i:0,right:0,fb:null,verified:false};
+    S.l5={i:0,right:0,fb:null};
+    go('title'); return;
+  }
+});
+
+/* ================= 创作档案 ================= */
+function openArchive(){
+  var m=document.createElement('div');
+  m.className='mask on';
+  m.innerHTML='<div class="modal">'
+    + '<button class="close-x" onclick="this.closest(\'.mask\').remove()">✕</button>'
+    + '<h3>创作档案</h3>'
+    + '<div class="mh">AI 工具清单、知识来源与生成留痕 · 演示版</div>'
+
+    + '<div class="msec"><h4>01 / AI 工具与分工</h4><ul>'
+    + '<li>图像模型：生成厨房台面、食材、客厅等场景与物件插画；同一组风格词锁定“温暖写实、暖黄纸感、无强烈阴影”，保证五关视觉一致。</li>'
+    + '<li>语言模型：生成关卡干扰项、家族群谣言文本、NPC 台词与个性化反馈话术；所有涉及判定与结论的文本必须命中知识卡后才允许输出。</li>'
+    + '<li>语音合成：120 调度员与知识讲解的旁白音轨（正式版接入）。</li>'
+    + '<li>本演示版为单文件网页，未接入实时模型调用，AI 生成结果以预生成素材与规则化文本呈现。</li>'
+    + '</ul></div>'
+
+    + '<div class="msec"><h4>02 / 知识来源</h4><ul>'
+    + '<li>《健康中国行动（2019—2030年）》</li>'
+    + '<li>《中国居民膳食指南（2022）》，中国营养学会</li>'
+    + '<li>《中国公民健康素养——基本知识与技能》，国家卫生健康委员会</li>'
+    + '<li>《红十字应急救护培训教材》，中国红十字会总会</li>'
+    + '<li>GB 29921-2021 食品中致病菌限量；GB 5749 生活饮用水卫生标准</li>'
+    + '<li>WHO 食品安全五要点</li>'
+    + '</ul></div>'
+
+    + '<div class="msec"><h4>03 / 生成留痕（示例）</h4>'
+    + '<div class="logline">2026-12-06 21:04 · image · seed 4821 · 提示词「中式家庭厨房台面，晨间自然光，木质台面，俯视四十五度，暖黄纸感插画，无文字」</div>'
+    + '<div class="logline">2026-12-06 21:12 · llm · 关卡干扰项 · 输出 14 项食材，经规则校验：6 项判定为丢弃，8 项可保留，相克类 5 项全部标记为「可安全同食」</div>'
+    + '<div class="logline">2026-12-06 21:29 · llm · 谣言变体 · 结构模板「真实事实 + 常见误读 + 耸动包装」，生成 3 条，人工复核后采用，全部加注「虚构」标识</div>'
+    + '</div>'
+
+    + '<div class="msec"><h4>04 / 规范与伦理</h4><ul>'
+    + '<li>首页与本页均标注：仅用于科普，不构成医疗建议，紧急情况拨打120。</li>'
+    + '<li>急救关卡不出现血腥、惊悚画面，失败以镜头淡出与复盘替代。</li>'
+    + '<li>谣言文本仅在游戏封闭场景内呈现，并标注虚构，不具备对外传播属性。</li>'
+    + '<li>不使用在世人物肖像与个人风格进行生成；全部素材为 AI 生成加人工校订。</li>'
+    + '</ul></div>'
+
+    + '<div class="msec"><h4>05 / 已知限制</h4><ul>'
+    + '<li>演示版共 5 关，节奏回合以点击代替真实按压手感，深度与位置仅有文字反馈，未做体感判定。</li>'
+    + '<li>体检指标由玩家选择推演生成，为示意数值，不具备任何诊断意义。</li>'
+    + '</ul></div>'
+    + '</div>';
+  document.body.appendChild(m);
+  m.addEventListener('click',function(e){ if(e.target===m) m.remove(); });
+}
+
+/* 启动 */
+if(location.hash && SCREENS[location.hash.slice(1)]) S.screen=location.hash.slice(1);
+draw();
+</script>
+</body>
+</html>
